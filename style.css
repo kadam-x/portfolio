@@ -149,7 +149,7 @@ section:last-child {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 3rem 2rem 1.5rem;
+  padding: 2rem 2rem 1.5rem;
   position: relative;
   z-index: 100;
 }
@@ -315,26 +315,6 @@ section.view[hidden] {
   color: var(--fg);
 }
 
-@media (max-width: 768px) {
-  .header {
-    padding: 2.5rem 1.5rem 1rem;
-  }
-
-  .content-box {
-    padding: 0 1.5rem;
-  }
-
-  .link-item {
-    grid-template-columns: 6rem 1fr;
-  }
-}
-
-/* Cards and lists: no borders, only background steps; square corners;
-   generous padding inside cards and tight 2px gaps between stacked rows; a
-   fixed-width first column so titles line up whatever the badge says.
-   The pattern is adapted from assets/css/extended/github.css in
-   github.com/bedeaf/blog (MIT License, Copyright (c) bedeaf). */
-
 .project-list {
   display: flex;
   flex-direction: column;
@@ -344,7 +324,7 @@ section.view[hidden] {
 
 @media (max-width: 768px) {
   .header {
-    padding: 2.5rem 1.5rem 1rem;
+    padding: 1.5rem 1.5rem 1rem;
   }
 
   .content-box {
