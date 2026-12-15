@@ -1,0 +1,147 @@
+{
+  "generated": "2026-12-15T13:51:06.730Z",
+  "profile": {
+    "login": "kadam-x",
+    "name": "Adam Kovacs",
+    "url": "https://github.com/kadam-x"
+  },
+  "calendar": {
+    "start": "2025-12-14",
+    "total": 317,
+    "active": 87,
+    "longest_streak": 5,
+    "levels": "0010000000000001120101100001000000000000000000000000000000000000000000001001111001000000000000011000000110000111000000000001221101011100013100000210000000100010110000000000000001001012110000000000000000000010000000000000010000100000000000000000001200001010000000100000000000000000000000000300001200020000000110000210102001000101101100011104101000000210110221010033021",
+    "counts":[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,1,6,0,3,0,1,5,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,3,3,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,5,6,9,5,2,0,1,0,1,3,1,0,0,0,1,12,1,0,0,0,0,0,6,3,0,0,0,0,0,0,0,1,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,4,0,2,8,5,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,8,0,0,0,0,2,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,3,9,0,0,0,6,0,0,0,0,0,0,0,1,2,0,0,0,0,8,2,0,3,0,11,0,0,3,0,0,0,1,0,1,1,0,2,3,0,0,0,2,1,1,0,22,1,0,1,0,0,0,0,0,0,10,5,0,1,3,0,10,7,5,0,3,0,0,13,16,0,6,1]
+  },
+  "repos": [
+    {
+      "name": "bufline.nvim",
+      "url": "https://github.com/kadam-x/bufline.nvim",
+      "description": "",
+      "language": "Lua",
+      "stars": 1,
+      "pushed_at": "2026-12-14T15:59:24Z",
+      "topics": []
+    },
+    {
+      "name": "volatility-surface-pipeline",
+      "url": "https://github.com/kadam-x/volatility-surface-pipeline",
+      "description": "",
+      "language": "Python",
+      "stars": 0,
+      "pushed_at": "2026-12-14T15:57:27Z",
+      "topics": []
+    },
+    {
+      "name": "wallpapers",
+      "url": "https://github.com/kadam-x/wallpapers",
+      "description": "",
+      "language": "",
+      "stars": 0,
+      "pushed_at": "2026-12-14T15:46:44Z",
+      "topics": []
+    },
+    {
+      "name": ".dots",
+      "url": "https://github.com/kadam-x/.dots",
+      "description": "",
+      "language": "C",
+      "stars": 0,
+      "pushed_at": "2026-12-14T15:44:15Z",
+      "topics": []
+    },
+    {
+      "name": "boomerang",
+      "url": "https://github.com/kadam-x/boomerang",
+      "description": "",
+      "language": "Kotlin",
+      "stars": 0,
+      "pushed_at": "2026-12-12T17:10:35Z",
+      "topics": []
+    },
+    {
+      "name": "onyx-colorscheme",
+      "url": "https://github.com/kadam-x/onyx-colorscheme",
+      "description": "",
+      "language": "Vim Script",
+      "stars": 0,
+      "pushed_at": "2026-12-12T12:49:37Z",
+      "topics": []
+    },
+    {
+      "name": "dynamic-filepicker-obsidian",
+      "url": "https://github.com/kadam-x/dynamic-filepicker-obsidian",
+      "description": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2026-12-04T11:43:40Z",
+      "topics": []
+    },
+    {
+      "name": "dwl",
+      "url": "https://github.com/kadam-x/dwl",
+      "description": "",
+      "language": "C",
+      "stars": 0,
+      "pushed_at": "2026-09-06T13:29:43Z",
+      "topics": []
+    },
+    {
+      "name": "slstatus",
+      "url": "https://github.com/kadam-x/slstatus",
+      "description": "",
+      "language": "C",
+      "stars": 0,
+      "pushed_at": "2026-08-23T18:33:07Z",
+      "topics": []
+    }
+  ],
+  "activity": [
+    {
+      "kind": "release",
+      "repo": "kadam-x/boomerang",
+      "count": 9,
+      "title": "Boomerang 1.8",
+      "url": "https://github.com/kadam-x/boomerang/releases/tag/v1.8",
+      "date": "2026-12-12T17:10:35Z"
+    },
+    {
+      "kind": "push",
+      "repo": "kadam-x/boomerang",
+      "branch": "main",
+      "count": 11,
+      "unit": "commit",
+      "url": "https://github.com/kadam-x/boomerang/compare/28e01163a87123717323d3193a8753c17d23ac35...c86f195171decbdfcd6f5894de13f046349c5899",
+      "title": "Plainer words: shorter dialog info and capture hint",
+      "date": "2026-12-12T17:10:33Z"
+    },
+    {
+      "kind": "push",
+      "repo": "kadam-x/onyx-colorscheme",
+      "branch": "main",
+      "count": 3,
+      "unit": "commit",
+      "url": "https://github.com/kadam-x/onyx-colorscheme/compare/45e6a3d755e19232ac2a5bd68a614b4eff03d991...c33b5ea7279ea9db1fa19488dc351f8d847b88d6",
+      "title": "Center the logo in the README",
+      "date": "2026-12-12T12:49:37Z"
+    },
+    {
+      "kind": "push",
+      "repo": "kadam-x/boomerang",
+      "branch": "main",
+      "count": 7,
+      "unit": "commit",
+      "url": "https://github.com/kadam-x/boomerang/compare/b4b40c9d1762803bf36d4fb17d4dd5a6851f07c1...28e01163a87123717323d3193a8753c17d23ac35",
+      "title": "Show each thought's time code and time until it returns",
+      "date": "2026-12-11T17:24:22Z"
+    },
+    {
+      "kind": "star",
+      "repo": "pingdotgg/t3code",
+      "count": 1,
+      "title": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "date": "2026-11-18T11:28:23Z"
+    }
+  ]
+}

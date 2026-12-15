@@ -1,0 +1,877 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  --bg: #fff1e4;
+  --fg: #101010;
+  --fg-muted: #444444;
+  --border: #000000;
+  /* Text hierarchy: --fg titles, --fg-muted descriptions, --fg-dim metadata. */
+  --fg-dim: #6b625a;
+  --fg-title: #2b2620;
+  /* Surfaces are separated by background steps derived from --bg, never by
+     borders: page (--bg), row, card, then a hover step. */
+  --tone-row: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  --tone-card: color-mix(in srgb, var(--fg) 6%, var(--bg));
+  --tone-hover: color-mix(in srgb, var(--fg) 9.5%, var(--bg));
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --pad-card: 20px;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --entry-duration: 0.3s;
+  --entry-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: transparent;
+  position: relative;
+}
+
+a {
+  color: var(--fg);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+a:hover {
+  opacity: 0.6;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p {
+  max-width: 600px;
+}
+
+section {
+  padding: 4rem 0;
+}
+
+section:first-child {
+  padding-top: 6rem;
+}
+
+section:last-child {
+  padding-bottom: 6rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  section {
+    padding: 3rem 0;
+  }
+
+  section:first-child {
+    padding-top: 5rem;
+  }
+}
+
+.border-bottom {
+  width: 98%;
+  height: 1px;
+  background: var(--border);
+  margin: 0 auto;
+}
+
+.copyright {
+  max-width: none;
+  padding: 0.9rem 1% 1.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3rem 2rem 1.5rem;
+  position: relative;
+  z-index: 100;
+}
+
+/* Navbar: plain text links on the right, secondary colour, active in primary. */
+.header {
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+}
+
+.site-nav a {
+  font-size: 0.875rem;
+  color: var(--fg-dim);
+  transition: color 0.15s;
+}
+
+.site-nav a:hover {
+  opacity: 1;
+  color: var(--fg);
+}
+
+.site-nav a[aria-current='page'] {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.site-nav a:focus-visible {
+  outline: 1.5px solid var(--fg);
+  outline-offset: 4px;
+}
+
+/* If the nav ever has to wrap below the signature, it stays on the right. */
+.site-nav {
+  margin-left: auto;
+}
+
+@media (max-width: 420px) {
+  header.header {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    column-gap: 1rem;
+  }
+
+  .site-nav ul {
+    gap: 14px;
+  }
+
+  .site-nav a {
+    font-size: 0.8125rem;
+  }
+}
+
+/* One view per "page"; the footer stays at the bottom of short pages. */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main.content-box {
+  flex: 1;
+  width: 100%;
+}
+
+section.view {
+  padding: 4rem 0 6rem;
+}
+
+section.view[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  section.view {
+    padding: 3rem 0 4rem;
+  }
+}
+
+
+
+.content-box {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.intro {
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bio {
+  font-size: 1.625rem;
+  color: var(--fg);
+  line-height: 1.7;
+  max-width: 750px;
+}
+
+.links {
+  margin-top: 1rem;
+  margin-left: 1.25rem;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.link-item {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  font-size: 0.875rem;
+  color: var(--fg);
+}
+
+.link-label {
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+}
+
+.link-item a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.email-copy-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.email-copy {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.copy-hint {
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.copy-hint.copied {
+  color: var(--fg);
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 2.5rem 1.5rem 1rem;
+  }
+
+  .content-box {
+    padding: 0 1.5rem;
+  }
+
+  .link-item {
+    grid-template-columns: 6rem 1fr;
+  }
+}
+
+/* Cards and lists: no borders, only background steps; square corners;
+   generous padding inside cards and tight 2px gaps between stacked rows; a
+   fixed-width first column so titles line up whatever the badge says.
+   The pattern is adapted from assets/css/extended/github.css in
+   github.com/bedeaf/blog (MIT License, Copyright (c) bedeaf). */
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 2.5rem 1.5rem 1rem;
+  }
+
+  .content-box {
+    padding: 0 1.5rem;
+  }
+
+  .link-item {
+    grid-template-columns: 6rem 1fr;
+  }
+}
+
+.project-entry {
+  margin-left: 1.25rem;
+}
+
+.entry-collapse {
+  height: 0;
+  overflow: hidden;
+}
+
+/* Fallback for no-JS: app.js takes over the height inline when it runs. */
+.project-entry[open] > .entry-collapse {
+  height: auto;
+}
+
+.entry-collapse > .entry-body {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity var(--entry-duration) var(--entry-ease);
+}
+
+.project-entry[open] > .entry-collapse > .entry-body {
+  opacity: 1;
+}
+
+.project-entry summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.project-entry summary::-webkit-details-marker {
+  display: none;
+}
+
+.entry-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.entry-chevron {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: auto;
+  padding-left: 0;
+  flex-shrink: 0;
+  align-self: center;
+  color: var(--fg-muted);
+  transition: transform var(--entry-duration) var(--entry-ease);
+}
+
+.project-entry[open] > .entry-summary .entry-chevron {
+  transform: rotate(180deg);
+}
+
+.entry-title {
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.entry-status {
+  padding-left: 0.75rem;
+  font-weight: 400;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.entry-desc {
+  font-size: 0.9375rem;
+  color: var(--fg-muted);
+  line-height: 1.7;
+  max-width: 700px;
+  margin-top: 0.5rem;
+}
+
+.entry-video {
+  margin-top: 0.75rem;
+  margin-left: 1.25rem;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 16 / 9;
+  background: var(--fg-muted);
+  opacity: 0.1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.entry-links {
+  margin-top: 0.75rem;
+  margin-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.entry-links .link-item {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  font-size: 0.875rem;
+  color: var(--fg);
+}
+
+.entry-links .link-label {
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+}
+
+.entry-links .link-item a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.entry-insight {
+  margin-top: 1rem;
+  margin-left: 1.25rem;
+}
+
+.insight-toggle {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.insight-toggle:hover {
+  color: var(--fg);
+}
+
+.insight-toggle::after {
+  content: '';
+  margin-left: 0.6rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.15rem) rotate(45deg);
+  transition: transform var(--entry-duration) var(--entry-ease);
+}
+
+.entry-insight[open] > .insight-toggle::after {
+  transform: translateY(0.1rem) rotate(-135deg);
+}
+
+.insight-text {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--fg-muted);
+  font-style: italic;
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+@media (max-width: 768px) {
+  .entry-links .link-item {
+    grid-template-columns: 6rem 1fr;
+  }
+}
+
+
+/* Shared card vocabulary for the GitHub page: no borders, background steps
+   only, square corners, 2px gaps between rows, fixed first column for badges.
+   Adapted from assets/css/extended/github.css in github.com/bedeaf/blog
+   (MIT License, Copyright (c) bedeaf). Monospace is reserved for badges/tags. */
+.badge {
+  display: block;
+  padding: 2px 0;
+  text-align: center;
+  font: 500 0.6875rem/1.5 var(--font-mono);
+  white-space: nowrap;
+  background: var(--bg);
+  color: var(--fg-muted);
+}
+
+.badge--strong {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tag {
+  padding: 1px 6px;
+  font: 0.6875rem/1.5 var(--font-mono);
+  background: var(--bg);
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+/* GitHub activity, rendered by app.js from data/github.json. */
+.gh {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.gh a:hover {
+  opacity: 1;
+}
+
+.gh section {
+  padding: 0;
+}
+
+.gh-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-muted);
+}
+
+.gh-h-meta {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--fg-dim);
+}
+
+.gh-card {
+  background: var(--tone-card);
+  padding: var(--pad-card);
+}
+
+.gh-card + .gh-card {
+  margin-top: 8px;
+}
+
+.gh-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-bottom: 1.25rem;
+}
+
+.gh-stats dt {
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+}
+
+.gh-stats dd {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fg);
+}
+
+/* Contribution calendar: 7 rows, one column per week. Cells stretch on wide
+   screens; on narrow ones the strip scrolls and app.js opens it at the end. */
+.gh-cal-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tone-hover) transparent;
+}
+
+.gh-cal-inner {
+  min-width: calc(2rem + var(--weeks) * 12px);
+}
+
+.gh-months,
+.gh-cal {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: 2rem repeat(var(--weeks), minmax(10px, 1fr));
+}
+
+.gh-months {
+  height: 16px;
+  margin-bottom: 4px;
+  font-size: 0.6875rem;
+  line-height: 16px;
+  color: var(--fg-dim);
+}
+
+.gh-months span {
+  grid-row: 1;
+  white-space: nowrap;
+}
+
+.gh-cal {
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+}
+
+.gh-cal span {
+  align-self: center;
+  font-size: 0.625rem;
+  line-height: 1;
+  color: var(--fg-dim);
+}
+
+.gh-cal i,
+.gh-legend i {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.gh-cal i.gh-pad {
+  background: transparent;
+}
+
+.l0 { background: color-mix(in srgb, var(--fg) 11%, var(--bg)); }
+.l1 { background: color-mix(in srgb, var(--fg) 30%, var(--bg)); }
+.l2 { background: color-mix(in srgb, var(--fg) 52%, var(--bg)); }
+.l3 { background: color-mix(in srgb, var(--fg) 74%, var(--bg)); }
+.l4 { background: var(--fg); }
+
+.gh-cal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}
+
+.gh-legend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.6875rem;
+  color: var(--fg-dim);
+}
+
+.gh-legend i {
+  width: 10px;
+}
+
+.gh-legend span:first-child {
+  margin-right: 4px;
+}
+
+.gh-legend span:last-child {
+  margin-left: 4px;
+}
+
+/* Repository rows and upstream pull requests */
+.gh-list {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.gh-row {
+  background: var(--tone-card);
+  padding: 16px var(--pad-card);
+  transition: background-color 0.15s;
+}
+
+.gh-row:hover {
+  background: var(--tone-hover);
+}
+
+.gh-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+
+.gh-title {
+  color: var(--fg-title);
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.gh-row:hover .gh-title,
+.gh-item:hover .gh-title,
+.gh-title:focus-visible {
+  color: var(--fg);
+}
+
+.gh-meta {
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+}
+
+.gh-desc {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+.gh-row .tags {
+  margin-top: 10px;
+}
+
+.gh-row .tag {
+  background: var(--bg);
+}
+
+.gh-feed {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+/* Fixed first column: titles line up whatever the badge says. */
+.gh-item {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 12px var(--pad-card);
+  background: var(--tone-card);
+  transition: background-color 0.15s;
+}
+
+.gh-item:hover {
+  background: var(--tone-hover);
+}
+
+.gh-item .gh-title {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.gh-ref {
+  grid-column: 2;
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+}
+
+.gh-item time {
+  grid-row: 1;
+  grid-column: 3;
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+.gh-updated {
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+}
+
+.gh-updated a {
+  color: var(--fg-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --pad-card: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .gh-row-head {
+    flex-direction: column;
+  }
+
+  .gh-item {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+  }
+
+  .gh-item time {
+    grid-row: auto;
+    grid-column: 2;
+  }
+}
+
+.signature {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  aspect-ratio: 403 / 150;
+}
+
+/* Pen-writing animation for the inline signature path (pathLength="1") */
+.signature .pen {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.01;
+  animation: write 1.8s cubic-bezier(0.45, 0.05, 0.35, 1) 0.15s forwards;
+}
+
+@keyframes write {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-collapse > .entry-body,
+  .entry-chevron,
+  .insight-toggle::after,
+  .site-nav a,
+  .gh-row,
+  .gh-item,
+  .gh-title {
+    transition: none;
+  }
+}
+

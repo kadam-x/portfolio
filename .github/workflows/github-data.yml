@@ -1,0 +1,43 @@
+name: refresh github data
+
+on:
+  schedule:
+    - cron: "43 4 * * *" # daily, 04:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Keeps the previous file (and exits 0) if GitHub can't be reached.
+      - run: node tools/github-data.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # The push to main triggers the Cloudflare Pages redeploy.
+      - name: Commit if changed
+        run: |
+          [ -f data/github.json ] || { echo "no data/github.json"; exit 0; }
+          if git diff --quiet -- data/github.json && git ls-files --error-unmatch data/github.json >/dev/null 2>&1; then
+            echo "data/github.json unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github.json
+          git commit -m "chore: refresh github data"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
